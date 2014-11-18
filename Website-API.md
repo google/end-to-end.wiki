@@ -61,10 +61,10 @@ Example code that correctly responds to a bootstrap message can be found below:
 
     /**
      * Indicates if we should report API availability to E2E.
-     * @return {boolean} True if the API object is available.
+     * @return {boolean} True if the API is available.
      */
     var isApiAvailable = function() {
-      return typeof gmonkey !== 'undefined';
+      return true;
     };
 
 # Request and response format
@@ -95,8 +95,7 @@ To notify the extension of an error condition, the following result object SHOUL
 Exemplary function to handle requests coming from the extension is provided below:
 
     /**
-     * Handles incoming E2E requests, delaying the response until gmonkey API has
-     * loaded.
+     * Handles incoming E2E requests.
      * @param  {MessageEvent} event Event to handle.
      */
     var messageHandler = function(event) {
