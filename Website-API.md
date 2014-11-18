@@ -167,4 +167,4 @@ Called to set the new (usually encrypted or signed) message body and recipients 
 ### Requests sent from the web application
 TBD.
 # Timeouts
-In order to provide better user experience, a timeout for responding to events is enforced. Currently the web application needs to respond to the bootstrap request in 1000 ms, and 100ms for subsequent API requests.
+In order to provide better user experience, a timeout for responding to events is enforced. Currently the web application needs to respond to the bootstrap request in 1000 ms. Timeout for subsequent API requests is 100 ms.
