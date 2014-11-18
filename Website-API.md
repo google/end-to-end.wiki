@@ -1,9 +1,22 @@
-End-To-End extension provides message encryption, decryption and signing services for third-party web applications through the Website API. By using the API web applications (e.g. webmail systems, instant messaging applications) can interact with End-To-End, giving them a secure way to encrypt/sign and verify arbitrary content. This page serves as a documentation for the API in its current version.
+End-To-End extension provides message encryption, decryption and signing services for third-party web applications through the Website API. By using the API web applications (e.g. webmail systems, instant messaging applications) can interact with End-To-End, giving them a secure, asynchronous way to encrypt/sign and verify arbitrary content. This page serves as a documentation for the API in its current version.
 
 # High-level description
-End-to-End extension allows the user to encrypt/decrypt/compose and verify messages by clicking on the extension page action. In order to communicate with the web application in the current browser tab, the extension tries to establish a permanent [HTML5 Channel Messaging](http://www.w3.org/TR/webmessaging/#channel-messaging) connection with the Javascript code of the web application. Then API requests and responses are sent between the extension and the web application through the established channel.
+End-to-End extension allows the user to encrypt/decrypt/compose and verify messages by clicking on the extension page action button. In order to communicate with the web application in the current browser tab, the extension tries to establish a permanent [HTML5 Channel Messaging](http://www.w3.org/TR/webmessaging/#channel-messaging) connection with the Javascript code of the web application. Then API requests and responses are sent between the extension and the web application through the established channel. Responses to the requests are sent asynchronously.
 
 If the channel cannot be established, the extension fallbacks to using standard DOM methods to extract currently selected/active objects and inject information back into the document.
+
+# API connection timeline
+1. User clicks on the extension page action button
+2. If content script has already been injected, go to 3. Otherwise, content script is injected into the current browser tab document. 
+3. If API connection is already established, go to 8. Otherwise, if DOM fallback is enabled, call the appropriate DOM method and exit. Content script detects API support in the web application. If support is not detected, enable DOM fallback and go to 8.
+4. For chosen origins (e.g. Gmail) appropriate stub script is injected, enabling API support.
+5. Content script sends a bootstrap message to the web application, passing a message port.
+6. Web application responds to a bootstrap message. If the response timeouts or indicates no API availability, enable DOM fallback and go to 8.
+7. Content script and web application attach event listeners to a message port `message` event.
+8. If DOM fallback is enabled, call an appropriate DOM method in a content script. Otherwise, send the API request through the message port to the web application and forward the response back.
+
+# Detecting API support
+To minimise message noise, End-To-End extension only starts the API bootstrap procedure if the current browser tab document is enabled for the API support. As of now, the whitelist of origins with the API support is hardcoded in the extension. Please contact us to discuss adding Website API support for your web application.
 
 # Starting the connection
 In order to extract or inject messages into the current browser tab, the extension injects a content script into the current tab document, when the user first clicks on the page action button (for a given document). The content script is responsible for detecting if the Website API endpoint is provided by the web application in the current document and tries to establish a permanent connection with the API endpoint by sending a bootstrap message. 
