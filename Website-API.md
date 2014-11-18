@@ -25,7 +25,7 @@ In order to establish the connection, the web application SHOULD send a followin
       available: true|false
     }
 
-If the value of `available` field is false, the extension will end the connection and fallback to the DOM API.
+Value `true` of the `available` field signifies that the web application is ready to receive further API requests over the `messagePort`. If the value of `available` field is false, the extension will end the connection and fallback to the DOM API.
 
 ## Example
 Example code that correctly responds to a bootstrap message can be found below:
