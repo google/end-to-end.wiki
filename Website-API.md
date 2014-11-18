@@ -6,7 +6,7 @@ End-to-End extension allows the user to encrypt/decrypt/compose and verify messa
 If the channel cannot be established, the extension fallbacks to using standard DOM methods to extract currently selected/active objects and inject information back into the document.
 
 # API connection timeline
-1. User clicks on the extension page action button
+1. User clicks the extension page action button
 2. If content script has already been injected, go to 3. Otherwise, content script is injected into the current browser tab document. 
 3. If API connection is already established, go to 8. Otherwise, if DOM fallback is enabled, call the appropriate DOM method and exit. Content script detects API support in the web application. If support is not detected, enable DOM fallback and go to 8.
 4. For chosen origins (e.g. Gmail) appropriate stub script is injected, enabling API support.
