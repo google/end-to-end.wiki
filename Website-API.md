@@ -6,7 +6,7 @@ End-to-End extension allows the user to encrypt/decrypt/compose and verify messa
 If the channel cannot be established, the extension fallbacks to using standard DOM methods to extract currently selected/active objects and inject information back into the document.
 
 # Starting the connection
-In order to extract or inject messages into the current browser tab, upon first click of the button by the user, the extension injects a content script into the current tab document, when the user first clicks on the page action button (for a given document). The content script is responsible for detecting if the Website API endpoint is provided by the web application in the current document and tries to establish a permanent connection with the API endpoint by sending a bootstrap message. 
+In order to extract or inject messages into the current browser tab, the extension injects a content script into the current tab document, when the user first clicks on the page action button (for a given document). The content script is responsible for detecting if the Website API endpoint is provided by the web application in the current document and tries to establish a permanent connection with the API endpoint by sending a bootstrap message. 
 
 # Bootstrap message
 Bootstrap message is sent using [HTML5 Cross-document messaging](http://www.w3.org/TR/webmessaging/#web-messaging) from the content script in the current window. The event that is triggered by sending the message will have the following properties:
