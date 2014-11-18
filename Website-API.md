@@ -57,29 +57,14 @@ Example code that correctly responds to a bootstrap message can be found below:
         e.ports[0].postMessage({
           api: 'e2e-init',
           version: 1,
-          available: isApiAvailable()
+          available: true
         });
         window.removeEventListener('message', bootstrapMessageHandler);
       }
     };
 
+    window.addEventListener('message', bootstrapMessageHandler, false);
 
-    /**
-     * Initializes channel messaging with E2E.
-     */
-    var initChannel = function() {
-      window.addEventListener('message', bootstrapMessageHandler, false);
-    };
-
-    initChannel();
-
-    /**
-     * Indicates if we should report API availability to E2E.
-     * @return {boolean} True if the API is available.
-     */
-    var isApiAvailable = function() {
-      return true;
-    };
 
 # Request and response format
 Further messages (requests and responses) are exchanged by peers over the port. Requests have the following format:
