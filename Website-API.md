@@ -128,7 +128,7 @@ Called to retrieve the current message element to create a reading glass IFRAME 
 * **Response format**: 
 
         {
-          id: string // ID of the element with the active message.
+          selector: string // document.querySelector-compatible selector of the element with the active message.
           body: string // Text contents of the active message, with HTML formatting removed.
         }
 
