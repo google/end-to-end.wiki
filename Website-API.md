@@ -148,6 +148,7 @@ Called to fetch the currently opened message draft, to start an encrypt/decrypt/
           to: Array<{address: string, name: string}> // Intended recipients of the currently active message draft. E-mails in the address fields.
           cc: Array<{address: string, name: string}> // Recipients to CC
           body: string // Text contents of the active draft, with HTML formatting removed.
+          subject: string|undefined // Message subject. Optional
         }
 
 ### `setActiveDraft`
@@ -158,6 +159,7 @@ Called to set the new (usually encrypted or signed) message body and recipients 
           to: Array<{address: string, name: string}> // Intended recipients of the currently active message draft. E-mails in the address fields.
           cc: Array<{address: string, name: string}> // Recipients to CC
           body: string // Text contents of the draft, with HTML formatting removed.
+          subject: string|undefined // Message subject. Optional.
         }
 
 * **Response format**: 
