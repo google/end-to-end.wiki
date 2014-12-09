@@ -93,9 +93,9 @@ Nevertheless, we'd like to also mention the following side channels that might s
 * **Screenshots.** Chrome extensions can also use [`chrome.tabs.captureVisibleTab`](https://developer.chrome.com/extensions/tabs#method-captureVisibleTab) to take a screenshot of current tab in any browser window. Screenshot will also include rendered contents of cross-origin iframes, potentially leaking the message plaintext displayed in iframes added to Web Application document ("looking glass" feature). High risk users should make sure that a "looking glass" feature is disabled, at the expense of End-To-End usability.
 
 ### Access to the decryption oracle
-Similar to [][][][][][]"message plaintext leaks", the adversary could get access to a decryption oracle, allowing them to decrypt multiple messages without user interaction. 
+Similar to [message plaintext leaks](https://github.com/google/end-to-end/wiki/Threat-model#message-plaintext-leaks), the adversary could get access to a decryption oracle, allowing them to decrypt multiple messages without user interaction. 
 
-Countermeasures against this threat are already mentioned in "Message plaintext leaks" section, it's worth noting though that a malicious Chrome extension may abuse the enabled "looking glass" feature to take screenshots of arbitrary messages in the background window without user interaction. The speed of the attack is limited only by API throttling and the time of the actual decryption. Users at high risk should double check that the "looking glass" feature is disabled.
+Countermeasures against this threat are already mentioned in [Message plaintext leaks](https://github.com/google/end-to-end/wiki/Threat-model#message-plaintext-leaks) section, it's worth noting though that a malicious Chrome extension may abuse the enabled "looking glass" feature to take screenshots of arbitrary messages in the background window without user interaction. The speed of the attack is limited only by API throttling and the time of the actual decryption. Users at high risk should double check that the "looking glass" feature is disabled.
 
 ### Tampering of encrypted messages 
 OpenPGP message format allows for limited tampering with the messages if [Symmetrically Encrypted Data Packets (Tag 9)](https://tools.ietf.org/html/rfc4880#section-5.7) lacking integrity protection are used.
@@ -145,7 +145,7 @@ End-To-End reject keys with weak key parameters. For example, RSA keys with modu
 * End-To-End is in-scope for the Google Vulnerability Reward Program that rewards security researchers for responsibly disclosing vulnerabilities. Two vulnerabilities were reported and rewarded in the past.
 
 ## Other threats
-### Assets are compromised through browser debugging APIs
+### Compromise through browser debugging APIs
 Various Chrome extensions and apps can request debugging permissions that allow them to attach to End-To-End background page, option page or iframes and execute code to exfiltrate or modify protected assets. We identified two dangerous APIs in that regard: [Debugger API](https://developer.chrome.com/extensions/debugger), [DevTools API](https://developer.chrome.com/extensions/devtools), both of them allowing the adversaries to compromise End-To-End. Some of the potential [security issues with Debugger API](https://code.google.com/p/chromium/issues/detail?id=367567) have been already addressed in the current Chrome version. In turn, allowing a malicious DevTools API to run in a context of End-To-End document requires user interaction (opening DevTools). However, we are aware that this attack vector is still present. Unfortunately, from within End-To-End we can offer **no mitigations** against this threat.
 
 ### Backdoor in End-to-End source code
