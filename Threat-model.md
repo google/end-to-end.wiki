@@ -15,7 +15,7 @@ In the current version we do not remove the key IDs (`gpg --throw-keyids`) from 
 # Threat sources
 The following adversaries may interfere with End-to-End in order to get access to the protected assets:
 
-[put image here]
+![Threat sources](https://github.com/google/end-to-end/wiki/images/E2E%20Threat%20model.png)
 
 1. **Web application.** Web application used to send and receive e-mail messages or other messages protected with OpenPGP. Client side code of the web application may be vulnerable or altered purposefully in order to attack End-to-End users. User may be using multiple web applications written by different providers (e.g. Gmail, Yahoo! Mail, Hotmail). It is assumed the web application needs the access to messages metadata in order to deliver the messages (e.g. recipient e-mails need to be exposed for the message to be sent over SMTP). 
 
