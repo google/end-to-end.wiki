@@ -75,22 +75,22 @@ Users might involuntarily disclose plaintext of the message e.g. by composing th
 * providing our own compose and read message interface in a trusted UI (Chrome extension page action)
 * using various timing sidechannel preventions (constant-time BigInteger operations, RSA blinding)
 
-Users might enable an optional, disabled by default, feature of E2E ("looking glass") that displays the plaintext of a message the user has clicked on in a Web Application document. We protect the plaintext of the decrypted message in the following ways:
+Users might enable an optional, disabled by default, feature of End-To-End ("looking glass") that displays the plaintext of a message the user has clicked on in a Web Application document. We protect the plaintext of the decrypted message in the following ways:
 
-* **Same Origin Policy** - Message is displayed in an IFRAME of E2E `chrome-extension://` origin, so Web Applications cannot inspect the context of the iframe.
+* **Same Origin Policy** - Message is displayed in an IFRAME of End-To-End `chrome-extension://` origin, so Web Applications cannot inspect the context of the iframe.
 * **Constant-size.** We do not leak the dimensions of the decrypted text by setting the size of the iframe before decryption.
 * **Throttling.** We throttle the requests for displaying the IFRAME, to prevent side-channel attacks requiring multiple accesses to the oracle.
 * **Timing sidechannel prevention.** Random delay for displaying an iframe is added on top of our standard timing sidechannel countermeasures.
 
 Nevertheless, we'd like to also mention the following side channels that might still leak the plaintext of the messages.
 
-* **Recipient actions.** E2E cannot guarantee the confidentiality of the message as it is processed by its intended recipients. The recipient might disclose the message in various ways. For example, commonly e-mail message replies contain quoted contents of the original message. The reply message can be encrypted to a different set of keys (including the key an adversary has control of), or might not even be encrypted at all. 
+* **Recipient actions.** End-To-End cannot guarantee the confidentiality of the message as it is processed by its intended recipients. The recipient might disclose the message in various ways. For example, commonly e-mail message replies contain quoted contents of the original message. The reply message can be encrypted to a different set of keys (including the key an adversary has control of), or might not even be encrypted at all. 
 
-* **Clipboard.** Plaintext of the message can be leaked by the user involuntarily via the OS clipboard. For example, web applications may use social engineering to entice user to paste into a textarea ("Press CTRL, and press V"). Alternatively, Chrome extensions may use the clipboardRead permission to exfiltrate messages.
+* **Clipboard.** Plaintext of the message can be leaked by the user involuntarily via the OS clipboard. For example, web applications may use social engineering to entice user to paste into a textarea ("Press CTRL, and press V"). Alternatively, Chrome extensions may use the `clipboardRead` permission to exfiltrate messages.
 
-* **Files.** When using E2E to encrypt files, the plaintext version of the file is always stored on the filesystem. Adversaries having direct access to files are outside our threat model.
+* **Files.** When using End-To-End to encrypt files, the plaintext version of the file is always stored on the filesystem. Adversaries having direct access to files are outside our threat model.
 
-* **Screenshots.** Chrome extensions can also use [`chrome.tabs.captureVisibleTab`](https://developer.chrome.com/extensions/tabs#method-captureVisibleTab) to take a screenshot of current tab in any browser window. Screenshot will also include rendered contents of cross-origin iframes, potentially leaking the message plaintext displayed in iframes added to Web Application document ("looking glass" feature). High risk users should make sure that a "looking glass" feature is disabled, at the expense of E2E usability.
+* **Screenshots.** Chrome extensions can also use [`chrome.tabs.captureVisibleTab`](https://developer.chrome.com/extensions/tabs#method-captureVisibleTab) to take a screenshot of current tab in any browser window. Screenshot will also include rendered contents of cross-origin iframes, potentially leaking the message plaintext displayed in iframes added to Web Application document ("looking glass" feature). High risk users should make sure that a "looking glass" feature is disabled, at the expense of End-To-End usability.
 
 ### Access to the decryption oracle
 Similar to [][][][][][]"message plaintext leaks", the adversary could get access to a decryption oracle, allowing them to decrypt multiple messages without user interaction. 
@@ -100,34 +100,34 @@ Countermeasures against this threat are already mentioned in "Message plaintext 
 ### Tampering of encrypted messages 
 OpenPGP message format allows for limited tampering with the messages if [Symmetrically Encrypted Data Packets (Tag 9)](https://tools.ietf.org/html/rfc4880#section-5.7) lacking integrity protection are used.
 
-In accordance to RFC 4880, E2E uses [Symmetrically Encrypted Integrity Protected Data Packets (Tag 18)](https://tools.ietf.org/html/rfc4880#section-5.13) when composing messages and verifies the MDC code when processing messages with Tag 18 packets. Messages using the tag 9 packet are still accepted due to compatibility reasons.
+In accordance to RFC 4880, End-To-End uses [Symmetrically Encrypted Integrity Protected Data Packets (Tag 18)](https://tools.ietf.org/html/rfc4880#section-5.13) when composing messages and verifies the MDC code when processing messages with Tag 18 packets. Messages using the tag 9 packet are still accepted due to compatibility reasons.
 
-Additionally, messages created with E2E are signed with user's private key by default (user has an option to choose the signing key or disable the signature for an individual message).
+Additionally, messages created with End-To-End are signed with user's private key by default (user has an option to choose the signing key or disable the signature for an individual message).
 
 ### Altered message order and delivery
-Mail provider can reshuffle encrypted messages or not deliver them to E2E user or any of the recipients. Though it is possible to introduce additional metadata to maintain message order integrity, it falls outside the scope of OpenPGP, so we **do not mitigate** this threat.
+Mail provider can reshuffle encrypted messages or not deliver them to End-To-End user or any of the recipients. Though it is possible to introduce additional metadata to maintain message order integrity, it falls outside the scope of OpenPGP, so we **do not mitigate** this threat.
 
 ## Key-related threats
 ### Public keyring identities leakage
-Identities present in a public keyring carry the information who E2E user has communicated with in the past. While this information is may be considered private, it is worth noting that some information leaks are inevitable, as the information can be obtained from other sources. 
+Identities present in a public keyring carry the information who End-To-End user has communicated with in the past. While this information is may be considered private, it is worth noting that some information leaks are inevitable, as the information can be obtained from other sources. 
 
 
-For example, E2E does not remove the Key IDs from outgoing OpenPGP messages, so they are accessible to relevant web application and man-in-the-middle adversaries. In general, we believe that short of generating a throwaway OpenPGP key for every message exchange, users cannot reliably protect themselves from these adversaries observing message metadata to discover communication participants.
+For example, End-To-End does not remove the Key IDs from outgoing OpenPGP messages, so they are accessible to relevant web application and man-in-the-middle adversaries. In general, we believe that short of generating a throwaway OpenPGP key for every message exchange, users cannot reliably protect themselves from these adversaries observing message metadata to discover communication participants.
 
-Nevertheless, we recognize the need to limit access to all keyring identities to all components interacting with E2E. For example, user (e.g., a journalist) might manually import recipient (e.g., a whistleblower) public key into his keyring and intends to use E2E only for encryption, exchanging messages with this recipient using a non-web-based third-party application. In this case the presence of the key should not be disclosed to the keyserver or various web-applications.
+Nevertheless, we recognize the need to limit access to all keyring identities to all components interacting with End-To-End. For example, user (e.g., a journalist) might manually import recipient (e.g., a whistleblower) public key into his keyring and intends to use End-To-End only for encryption, exchanging messages with this recipient using a non-web-based third-party application. In this case the presence of the key should not be disclosed to the keyserver or various web-applications.
 
 We mitigate this threat by not exposing the API to reveal identities in user's public keyring to web applications, and only user's own public key is uploaded to the keyserver upon key generation.
 
 Web applications can initiate a message compose flow using an API, specifying various initial intended recipients of a message. Compose dialog is displayed in the trusted UI, allowing the user to review and modify the list of recipients (only e-mail addresses are displayed). Upon encryption, user can transfer the encrypted message and reviewed recipient list back to the web application. Potentially this allows the web application to extract unintended identities through the compose flow, but this attack would be visible to the user. 
 
 ### Public key leaks
-Public keys imported into user's keyring are not exported into the keyserver. Public keys can be exported into a file by using "Export public key" or "Export keyring" functionality in E2E settings page. We do not expose an API to web applications to export public keys.
+Public keys imported into user's keyring are not exported into the keyserver. Public keys can be exported into a file by using "Export public key" or "Export keyring" functionality in End-To-End settings page. We do not expose an API to web applications to export public keys.
 
 ### Secret key leakage
 Keys are stored in the extension's Local Storage. If the user has set a passphrase, the keys are encrypted. We use AES128 with a random per-installation salt and the string-to-key function uses SHA1 with 65,536 iterations. A SHA256 HMAC with a random IV is used to ensure integrity. Keys are never exposed to the web application or other extensions. We do not expose an API to export secret keys; they are not uploaded to Keyservers. However, Local storage can be potentially accessed by Chrome extensions able to use debugging APIs (see: [][][][][][][][][]Assets are compromised through browser debugging APIs for more details). 
 
 ### User impersonation
-If an attacker inserts a secret key into the user's secret keyring, the user could then be accused of owning a given identity. As such, ownership of a secret key doesn't imply the user owns such an identity. To mitigate the threat of impersonation, secret key import to E2E requires user confirmation.
+If an attacker inserts a secret key into the user's secret keyring, the user could then be accused of owning a given identity. As such, ownership of a secret key doesn't imply the user owns such an identity. To mitigate the threat of impersonation, secret key import to End-To-End requires user confirmation.
 
 ## Cryptographic threats
 ### Side-channel attacks expose secret key material or plaintext messages
@@ -135,21 +135,21 @@ This threat is mitigated by providing the cryptographic operations using the End
 
 ### Flaws in cryptographic algorithms
 Adversary might exploit a vulnerability in cryptographic primitive or the protocol. We mitigate this threat in the following ways:
-* E2E uses the standard OpenPGP ([RFC 4880](https://tools.ietf.org/html/rfc4880)) protocol with the ECC extensions defined in ([RFC6637](https://tools.ietf.org/html/rfc6637)).
-* For random number generation E2E uses cryptographically secure RNG ([WebCrypto](http://www.w3.org/TR/WebCryptoAPI/) `getRandomValues`)
-* E2E only generates ECC keys, and accepts keys with OpenPGP-compatible algorithms.
+* End-To-End uses the standard OpenPGP ([RFC 4880](https://tools.ietf.org/html/rfc4880)) protocol with the ECC extensions defined in ([RFC6637](https://tools.ietf.org/html/rfc6637)).
+* For random number generation End-To-End uses cryptographically secure RNG ([WebCrypto](http://www.w3.org/TR/WebCryptoAPI/) `getRandomValues`)
+* End-To-End only generates ECC keys, and accepts keys with OpenPGP-compatible algorithms.
 * All cryptographic code has been rewritten from scratch and reviewed multiple times. We do not depend on third-party crypto libraries.
 * We use only chosen message digest, symmetric and asymmetric encryption algorithms.
-E2E reject keys with weak key parameters. For example, RSA keys with moduli length < 1022 bits are rejected.
+End-To-End reject keys with weak key parameters. For example, RSA keys with moduli length < 1022 bits are rejected.
 * All cryptographic code is open-source, subject to a public review.
-* E2E is in-scope for the Google Vulnerability Reward Program that rewards security researchers for responsibly disclosing vulnerabilities. Two vulnerabilities were reported and rewarded in the past.
+* End-To-End is in-scope for the Google Vulnerability Reward Program that rewards security researchers for responsibly disclosing vulnerabilities. Two vulnerabilities were reported and rewarded in the past.
 
 ## Other threats
 ### Assets are compromised through browser debugging APIs
-Various Chrome extensions and apps can request debugging permissions that allow them to attach to E2E background page, option page or iframes and execute code to exfiltrate or modify protected assets. We identified two dangerous APIs in that regard: [Debugger API](https://developer.chrome.com/extensions/debugger), [DevTools API](https://developer.chrome.com/extensions/devtools), both of them allowing the adversaries to compromise the E2E. Some of the potential [security issues with Debugger API](https://code.google.com/p/chromium/issues/detail?id=367567) have been already addressed in the current Chrome version. In turn, allowing a malicious DevTools API to run in a context of E2E document requires user interaction (opening DevTools). However, we are aware that this attack vector is still present. Unfortunately, from within E2E we can offer **no mitigations** against this threat.
+Various Chrome extensions and apps can request debugging permissions that allow them to attach to End-To-End background page, option page or iframes and execute code to exfiltrate or modify protected assets. We identified two dangerous APIs in that regard: [Debugger API](https://developer.chrome.com/extensions/debugger), [DevTools API](https://developer.chrome.com/extensions/devtools), both of them allowing the adversaries to compromise End-To-End. Some of the potential [security issues with Debugger API](https://code.google.com/p/chromium/issues/detail?id=367567) have been already addressed in the current Chrome version. In turn, allowing a malicious DevTools API to run in a context of End-To-End document requires user interaction (opening DevTools). However, we are aware that this attack vector is still present. Unfortunately, from within End-To-End we can offer **no mitigations** against this threat.
 
 ### Backdoor in End-to-End source code
-End-to-End code (or the code of it's dependencies) may be backdoored to leak assets to the adversaries. We mitigate this threat by open-sourcing End-To-End. All the dependencies used in E2E are also open-source. Additionally, any code added to the extension undergoes an internal peer review process.
+End-to-End code (or the code of it's dependencies) may be backdoored to leak assets to the adversaries. We mitigate this threat by open-sourcing End-To-End. All the dependencies used in End-To-End are also open-source. Additionally, any code added to the extension undergoes an internal peer review process.
 
 The final version of End-To-End will be available on Chrome Web Store, signed with our internal developer key. Code signing prevents man-in-the-middle attackers from altering the code while it's being downloaded from the Chrome Web Store. 
 
@@ -158,4 +158,4 @@ Extension source code and build tools are publicly available at our GitHub code 
 Additionally, we plan to add remote private key support in the future. When support for that is ready, high-risk users could protect their secret keys (stored, e.g., in a hardware USB device) from compromise even when the adversary introduces a backdoor in the source code. 
 
 ### Denial of service
-Adversaries might launch a Denial-of-Service attack against E2E using various vectors, e.g. by triggering decryption of large, compressed messages, import of large keyrings, blocking HTTP traffic or abusing the Chrome messaging API. We **do not mitigate** this threat.
+Adversaries might launch a Denial-of-Service attack against End-To-End using various vectors, e.g. by triggering decryption of large, compressed messages, import of large keyrings, blocking HTTP traffic or abusing the Chrome messaging API. We **do not mitigate** this threat.
