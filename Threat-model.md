@@ -52,12 +52,12 @@ The following threats against the protected assets have been identified:
 
 Note that Chrome only provides trusted UI when a user interacts with web application, but Chrome Apps and Extensions are capable of taking complete control over the user's browser look and feel. This means that the threats identified below can't be feasibly defended against other apps and extensions (for instance, a Chrome App can always create a window on top of other Chrome Apps).
 
-When we discuss UI threats in this section we talk exclusively about defending against websites, for which both Chrome and End-To-End intend to provide UI security guarantees.
+When we discuss UI threats in this section we talk exclusively about defending against web applications, for which both Chrome and End-To-End intend to provide UI security guarantees.
 
 ### Encrypting message to an additional key
 If the attacker has a possibility to encrypt a message to an additional public key, it would allow him to read the contents of the message. This could be done in multiple ways, e.g. overlaying the compose message UI element with CSS to cover an additional key or exploiting differences in e-mail address formatting. 
 
-We mitigate that threat by always displaying the compose message dialog in a trusted, top-most UI element (Chrome extension page action). In this trusted UI we display e-mail addresses certified to use the OpenPGP public key the message would be encrypted to. Contrary to other OpenPGP-in-webmail solutions we never display the compose dialog in the browser tab, alongside the web application.
+This threat can be mitigated by displaying the compose message dialog only in a trusted, top-most UI element, for example the Chrome extension page action. In this trusted UI we display e-mail addresses certified to use the OpenPGP public key the message would be encrypted to. Contrary to other OpenPGP-in-webmail solutions we never display the compose dialog in the browser tab, alongside the web application.
 
 ### Identity verification flaws
 Since encryption only uses recipients public key, it's trivial for the adversaries to spoof an encrypted message contents sent to End-To-End user. For example, a webmail application may pretend that arbitrary message has been sent from given e-mail address as a reply to End-To-End user message. To prove message sender identity OpenPGP signing needs to be used, and End-To-End supports that. 
@@ -65,9 +65,9 @@ Since encryption only uses recipients public key, it's trivial for the adversari
 Upon decryption of the OpenPGP message we display signature verification results or a lack thereof in a notification. Signature verification errors are displayed as an error message. 
 
 ### Spoofed parts of End-To-End user interface
-Web application or MITM attacker can spoof elements of the End-To-End UI, if that elements are displayed within the browser tab displaying the web application. For example, the compose message frame could be spoofed or overlayed, disclosing the message draft typed into the compose element to the adversary. 
+Web application or MITM attacker can spoof elements of the End-To-End UI, if that elements are displayed within the browser tab displaying the web application. For example, the compose message iframe could be spoofed or overlayed, disclosing the message draft typed into the compose element to the adversary. Similarly, UI elements displayed in new windows can be covered by pop-ups opened by web applications.
 
-We mitigate this by providing a **trusted UI** and non-spoofable **trust indicators**. Current design of the End-To-End extension exposes all the actions in the extension [browser action](https://developer.chrome.com/extensions/browserAction) that provides the trusted UI that cannot be spoofed by the malicious web application.
+This can be mitigated by providing a **trusted UI** and non-spoofable **trust indicators**. Current design of the End-To-End extension exposes all the actions in the extension [browser action](https://developer.chrome.com/extensions/browserAction) that provides the trusted UI that cannot be spoofed by the malicious web application.
 
 We are unable to protect against Web applications using [HTML5 fullscreen API](https://fullscreen.spec.whatwg.org/), as even the trust indicators may be spoofed then. However, browsers supporting the fullscreen API display a warning when a web application activates fullscreen mode.
 
