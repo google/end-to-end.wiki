@@ -66,7 +66,7 @@ Since encryption only uses recipients public key, it's trivial for the adversari
 ### Spoofed parts of End-To-End user interface
 A web application or MITM attacker can spoof elements of the End-To-End UI, if such elements are displayed directly within the page displaying the web application. For example, a compose message iframe embedded within the host page could be spoofed or overlayed, disclosing the message draft typed into the compose element to the adversary. Similarly, UI elements displayed in new windows may be covered by pop-ups opened by web applications.
 
-One way end-to-end currently mitigates this is by using a dropdown menu from the extension button for the compose window. UI elements in such a dropdown cannot be overlaid, and the dropdown itself cannot be fully spoofed by web applications. If the user verifies they are composing a message in such a dropdown, it serves as a trustable UI that cannot be spoofed by a malicious web application.
+One way end-to-end currently mitigates this is by using a [dropdown menu](https://developer.chrome.com/extensions/browserAction#popups) from the extension button for the compose window. UI elements in such a dropdown cannot be overlaid, and the dropdown itself cannot be fully spoofed by web applications. If the user verifies they are composing a message in such a dropdown, it serves as a trustable UI that cannot be spoofed by a malicious web application.
 
 We do not protect against Web applications using [HTML5 fullscreen API](https://fullscreen.spec.whatwg.org/), as even the dropdown window can be spoofed. However, browsers supporting the fullscreen API display a warning when a web application activates fullscreen mode.
 
