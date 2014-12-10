@@ -172,6 +172,6 @@ Called to set the new (usually encrypted or signed) message body and recipients 
         boolean // Was the draft updated successfully
 
 ### Requests sent from the web application
-As of now, no requests from web applications are defined. Available requests will be added in the future, provided they do not introduce additional threats defined in our [[Threat model]].
+As of now, no requests from web applications are defined. Available requests will be added in the future, provided they do not introduce additional threats described in our [[Threat model]].
 # Timeouts
 In order to provide better user experience, a timeout for responding to events is enforced. Currently the web application needs to respond to the bootstrap request in 1000 ms. Timeout for subsequent API requests is 100 ms.
