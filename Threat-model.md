@@ -19,7 +19,7 @@ The following adversaries may interfere with End-To-End in order to get access t
 
 1. **Web application.** Web application used to send and receive e-mail messages or other messages protected with OpenPGP. Client side code of the web application may be vulnerable or altered purposefully in order to attack End-To-End users. User may be using multiple web applications written by different providers (e.g. Gmail, Yahoo! Mail, Hotmail). It is assumed the web application needs the access to messages metadata in order to deliver the messages (e.g. recipient e-mails need to be exposed for the message to be sent over SMTP). 
 
-2. **Keyserver.** Malicious or compromised OpenPGP keyserver. For an in depth threat model of End-To-End keyserver integration, check [this document](https://github.com/google/end-to-end/wiki/Key-Distribution).
+2. **Keyserver.** Malicious or compromised OpenPGP keyserver. For an in depth threat model of End-To-End keyserver integration, check [this document](https://github.com/google/end-to-end/wiki/Key-Log-Server#threat-model).
 
 3. **Man-in-the middle.** Attacker that has the ability to inspect and alter the SMTP/HTTP/HKP protocol traffic, circumventing or disabling the transport layer encryption. MITM attackers can modify the web application code to perform large scale or targeted attacks.
 
