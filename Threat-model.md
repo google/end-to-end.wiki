@@ -48,6 +48,9 @@ Perhaps even more importantly, we enumerate threat sources considered not in sco
 # Threats
 The following threats against the protected assets have been identified:
 ## UI threats
+
+Note that Chrome only provides trusted UI for users of websites, but Apps and Extensions are capable of taking complete control over the user's browser look and feel. This means that the threats identified below can't be feasibly defended against completely against other apps and extensions (for instance, an app can always create a window on top of other apps). So when we discuss UI threats in this section we talk exclusively about websites, which both Chrome and End-to-End does intend to provide some UI security guarantees.
+
 ### Encrypting message to an additional key
 If the attacker has a possibility to encrypt a message to an additional public key, it would allow him to read the contents of the message. This could be done in multiple ways, e.g. overlaying the compose message UI element with CSS to cover an additional key or exploiting differences in e-mail address formatting. 
 
