@@ -5,8 +5,8 @@ End-To-End handles key management and provides end-to-end encryption, decryption
 End-To-End deals with the following sensitive assets:
 
 * **Keyrings**
-  * **Secret keyring** - [OpenPGP](https://tools.ietf.org/html/rfc4880) secret key(s), certifying user identities. Secret keys are used to decrypt received and sign the sent messages. These might also include one or more user OpenPGP identities (e-mail addresses), each certified by a secret key. The ownership of such keys implies the user is capable of assuming such identity (the validity of such identity is decided by other users).
-  * **Public keyring** - List of OpenPGP [Transferable Public Keys](https://tools.ietf.org/html/rfc4880#section-11.1) imported by the user into End-To-End. Keys in the public keyring are used to encrypt messages to other recipients and verify message signatures. Simply the presence of a key in the user's public keyring implies the user trusts it. This also includes all user identities for which a public key exists in the Public keyring. This contains identities of the recipients that the user has sent messages to and/or imported the OpenPGP keys of. This is analogous to the list of contacts of a user.
+  * **Secret keyring** - [OpenPGP](https://tools.ietf.org/html/rfc4880) secret key(s), certifying user identities. Secret keys are used to decrypt incoming messages, and sign outgoing messages. Secret keys also include one or more user identities (often e-mail addresses), each signed by the key. Owning a secret key also implies a claim by its owner to the associated identities (but the validity of such a claim is decided by other users).
+  * **Public keyring** - List of OpenPGP [Transferable Public Keys](https://tools.ietf.org/html/rfc4880#section-11.1) imported by the user into End-To-End. Keys in the public keyring are used to encrypt outgoing messages, and verify incoming message signatures. End-to-end currently also assumes that the presence of a key in the user's public keyring implies the user trusts it, along with its associated identities. The keyring contains the identities of the people with whom the user has exchanged messages, as well as from any imported OpenPGP keys. The public keyring is analogous to the list of contacts of a user.
 * **Messages**
   * **Plaintext messages and drafts** - Plaintext content of messages encrypted to user's public key(s) and the plaintext content of draft messages composed by the user.
   * **Messages metadata** - Subject and recipients of the encrypted messages, including OpenPGP [Key IDs](https://tools.ietf.org/html/rfc4880#section-3.3) of the message recipients, as well as encrypted message attachment filenames. Just like in other OpenPGP-in-webmail implementations the metadata is disclosed to the web application for convenience (Subject) and the purpose of routing the encrypted message to its intended recipients. OpenPGP clients traditionally encrypt each message attachment separately, exposing the number of attachments, their filenames and ciphertext length to the e-mail providers. We follow that approach. 
@@ -23,15 +23,16 @@ The following adversaries may interfere with End-To-End in order to get access t
 
 3. **Man-in-the middle.** Attacker that has the ability to inspect and alter the SMTP/HTTP/HKP protocol traffic, circumventing or disabling the transport layer encryption. MITM attackers can modify the web application code to perform large scale or targeted attacks.
 
-4. **Other Chrome apps and extensions.** All Chrome Extension installed in the same browser profile as End-To-End. Extensions may have different permissions listen upon extension installation. In this threat model we assume extensions have all the permissions available in the platform, including the permissions to alter any web application and tamper with HTTP traffic. Such Chrome extensions implicitly have the capabilities to act as a man-in-the-middle and web application threat source.
+4. **Other Chrome apps and extensions.** All Chrome Extension installed in the same browser profile as End-To-End. Chrome apps and extensions typically request a subset of available platform permissions, but in this threat model we assume extensions have all available permissions, including the permissions to alter any web application and tamper with HTTP traffic. Such Chrome extensions implicitly have the capabilities to act as a man-in-the-middle and web application threat source.
 
-  A lot of OpenPGP-in-the browser solutions do not include Chrome extensions in their threat model or assume that extensions architecture provides sufficient separation between different extensions and apps. We have found that it's unfortunately not the case. Since creating the first version of the extension we identified a few ways to exfiltrate assets protected by a Chrome extension using other malicious extension or Chrome App. Given that the extension will most likely be used in browser profiles with multiple other extensions and apps we have no control over, we feel that it is important to identify and address the threats originating from them as well. We understand that protecting End-To-End assets in this model will be a very challenging task both from a technical and UX perspective, nevertheless we feel that in this case benefits for the end users outweigh the costs.
+   Since creating the first version of the extension, we have identified a few ways a malicious extension or Chrome App can exfiltrate assets owned by another Chrome extension. Given that our extension is likely to be used in browsers containing many other extensions and apps we do not control, we believe it is important to identify the threats originating from other extensions and apps.
 
 5. **Compromised Google account.** Adversary who has access to End-To-End user Google account either via successful phishing for account credentials, or breaking into the account e.g. via exploiting account recovery flows or weak passwords. Additionally, the attacker might compromise user account by exploiting a vulnerability in one of devices associated with that account but without the key material (e.g. a malware installed on user's Android device). Compromised Google account may give the adversary possibilities to install arbitrary Chrome apps and extensions into the browser profile with End-To-End through [Chrome sync](https://support.google.com/chrome/answer/165139?hl=en).
 
 ## Threat sources outside the threat model
 
-Perhaps even more importantly, we enumerate threat sources considered not in scope for our threat model. As we don't provide any countermeasures for threats originating from the following sources, high-risk users may wish to use additional countermeasures against adversaries controlling them.
+We don't provide any countermeasures for threats originating from the following sources, and high-risk users may wish to use additional countermeasures against adversaries controlling them.
+
 * **Browser.** In our threat model Chrome browser is equivalent to a root user, so it has the capabilities to circumvent all security mechanisms employed in End-To-End. Users concerned with adversaries able to backdoor Chrome browser may use End-To-End with open-source Chromium.
 
   Chrome/Webkit 0-day vulnerabilities may result in various levels of browser compromise. Adversaries exploiting Chrome sandbox escape vulnerabilities are explicitly outside our threat model.
@@ -44,35 +45,35 @@ Perhaps even more importantly, we enumerate threat sources considered not in sco
 
 * **Hardware.** Vulnerabilities or backdoors in device hardware, including hard drives, SSD, memory chips, CPU or peripherals. For example, hardware keyloggers, [TEMPEST](http://en.wikipedia.org/wiki/Tempest_%28codename%29), or even potentially [a phone](http://crypto.stanford.edu/gyrophone/) could be used to steal information from a user. Finally, Chrome considers hardware/physical attacks [outside of their threat model](https://www.chromium.org/Home/chromium-security/security-faq#TOC-Why-aren-t-physically-local-attacks-in-Chrome-s-threat-model-).
 
-* **Human error.** Confused or social engineered users might involuntarily expose the protected assets to the adversary, e.g. by giving access to keyring files, or interacting with untrusted UI elements without noticing the lack of required trust indicators. While software should do it's best effort to prevent these types of attacks, humans always remain in control of their software and can make mistakes. 
+* **Human error.** Users may involuntarily expose the protected assets to the adversary, e.g. through social engineering, by giving access to keyring files, or interacting with untrusted UI elements. End-to-end mitigates this (eg: by providing UI interactions with verifiable indicators) but cannot prevent such errors.
 
 # Threats
 The following threats against the protected assets have been identified:
 ## UI threats
 
-Note that Chrome only provides trusted UI when a user interacts with web application, but Chrome Apps and Extensions are capable of taking complete control over the user's browser look and feel. This means that the threats identified below can't be feasibly defended against other apps and extensions (for instance, a Chrome App can always create a window on top of other Chrome Apps).
+Chrome Apps and Extensions are capable of taking complete control over the user's browser look and feel. This means that the threats identified below can't be feasibly defended against other apps and extensions (for instance, a Chrome App can always create a window on top of other Chrome Apps).
 
-When we discuss UI threats in this section we talk exclusively about defending against web applications, for which both Chrome and End-To-End intend to provide UI security guarantees.
+So UI threats in this section are from web applications, for which both Chrome and End-To-End intend to provide good security guarantees.
 
 ### Encrypting message to an additional key
 If the attacker has a possibility to encrypt a message to an additional public key, it would allow him to read the contents of the message. This could be done in multiple ways, e.g. overlaying the compose message UI element with CSS to cover an additional key or exploiting differences in e-mail address formatting. 
 
-This threat can be mitigated by displaying the compose message dialog only in a trusted, top-most UI element, for example the Chrome extension page action. In this trusted UI we display e-mail addresses certified to use the OpenPGP public key the message would be encrypted to. Contrary to other OpenPGP-in-webmail solutions we never display the compose dialog in the browser tab, alongside the web application.
+One way to mitigate this threat is by displaying the compose message dialog only in a trusted, top-most UI element, for example the Chrome extension page action. In this trusted UI we display e-mail addresses certified to use the OpenPGP public key the message would be encrypted to. End-to-end does never embeds the compose dialog within the host page, which would permit an untrusted web application to overlay its contents.
 
 ### Identity verification flaws
-Since encryption only uses recipients public key, it's trivial for the adversaries to spoof an encrypted message contents sent to End-To-End user. For example, a webmail application may pretend that arbitrary message has been sent from given e-mail address as a reply to End-To-End user message. To prove message sender identity OpenPGP signing needs to be used, and End-To-End supports that. 
-
-Upon decryption of the OpenPGP message we display signature verification results or a lack thereof in a notification. Signature verification errors are displayed as an error message. 
+Since encryption only uses recipients public key, it's trivial for the adversaries to spoof an encrypted message contents sent to End-To-End user. For example, a webmail application may pretend that arbitrary message has been sent from given e-mail address as a reply to End-To-End user message. End-to-end mitigates this by showing a notification when verified OpenPGP signatures are found in the message, or an error when a verifiable signature fails to validate.
 
 ### Spoofed parts of End-To-End user interface
-Web application or MITM attacker can spoof elements of the End-To-End UI, if that elements are displayed within the browser tab displaying the web application. For example, the compose message iframe could be spoofed or overlayed, disclosing the message draft typed into the compose element to the adversary. Similarly, UI elements displayed in new windows can be covered by pop-ups opened by web applications.
+A web application or MITM attacker can spoof elements of the End-To-End UI, if such elements are displayed directly within the page displaying the web application. For example, a compose message iframe embedded within the host page could be spoofed or overlayed, disclosing the message draft typed into the compose element to the adversary. Similarly, UI elements displayed in new windows may be covered by pop-ups opened by web applications.
 
-This can be mitigated by providing a **trusted UI** and non-spoofable **trust indicators**. Current design of the End-To-End extension exposes all the actions in the extension [browser action](https://developer.chrome.com/extensions/browserAction) that provides the trusted UI that cannot be spoofed by the malicious web application.
+One way end-to-end currently mitigates this is by using a dropdown menu from the extension button for the compose window. UI elements in such a dropdown cannot be overlaid, and the dropdown itself cannot be fully spoofed by web applications. If the user verifies they are composing a message in such a dropdown, it serves as a trustable UI that cannot be spoofed by a malicious web application.
 
-We are unable to protect against Web applications using [HTML5 fullscreen API](https://fullscreen.spec.whatwg.org/), as even the trust indicators may be spoofed then. However, browsers supporting the fullscreen API display a warning when a web application activates fullscreen mode.
+We do not protect against Web applications using [HTML5 fullscreen API](https://fullscreen.spec.whatwg.org/), as even the dropdown window can be spoofed. However, browsers supporting the fullscreen API display a warning when a web application activates fullscreen mode.
 
 ### Spoofed End-To-End
-Malicious Chrome extension (installed e.g. through a compromised user account) can reuse End-To-End icon in order to trick the user into thinking she's interacting with a legitimate End-To-End extension. The extension can then exfiltrate draft message contents and message recipient identities. In similar fashion, malicious Chrome App can spoof the whole screen imitating even the browser chrome. Because spoofing extension/app does not have access to secret key material, secret keys cannot be leaked, past messages cannot be decrypted and the messages created in the spoofing extension could not be signed. We **do not mitigate** that threat.
+Malicious Chrome extensions (installed e.g. through a compromised user account) can reuse the End-To-End icon to trick the user into thinking she's interacting with a legitimate End-To-End extension. Such an extension can then exfiltrate any draft message contents and message recipient identities. Similarly, a malicious Chrome App can spoof the whole screen imitating even the browser chrome.
+
+However, even a spoofing extension/app does not have access to secret key material, so secret keys cannot be leaked, past messages cannot be decrypted and the messages created in the spoofing extension cannot not be signed.
 
 ## Message threats
 ### Message plaintext leaks
@@ -92,7 +93,7 @@ Nevertheless, we'd like to also mention the following side channels that might s
 
 * **Recipient actions.** End-To-End cannot guarantee the confidentiality of the message as it is processed by its intended recipients. The recipient might disclose the message in various ways. For example, commonly e-mail message replies contain quoted contents of the original message. The reply message can be encrypted to a different set of keys (including the key an adversary has control of), or might not even be encrypted at all. 
 
-* **Clipboard.** Plaintext of the message can be leaked by the user involuntarily via the OS clipboard. For example, web applications may use social engineering to entice user to paste into a textarea ("Press CTRL, and press V"). Alternatively, Chrome extensions may use the `clipboardRead` permission to exfiltrate messages.
+* **Clipboard.** Plaintext of the message can be leaked by the user involuntarily via the OS clipboard. Web application cannot directly read the clipboard, but may use social engineering to entice user to paste into a textarea ("Press CTRL, and press V"). However, all Chrome extensions with the `clipboardRead` permission may read any plaintext messages copy/pasted to or from the compose window.
 
 * **Files.** When using End-To-End to encrypt files, the plaintext version of the file is always stored on the filesystem. Adversaries having direct access to files are outside our threat model.
 
