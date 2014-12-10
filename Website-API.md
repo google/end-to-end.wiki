@@ -123,7 +123,7 @@ This function should be bound to the `message` event on the `MessagePort` object
 After the API connection has been bootstrapped, API requests can originate from either of the peer types (the extension or the web application). Different API calls are available for each of the peer types.
 ## Requests sent from the extension
 ### `start`
-Notifies that extension is ready to accept requests from the web application.
+Notifies that extension is ready to accept [requests from the web application](#requests-sent-from-the-web-application).
 * **Request parameters**: none
 * **Response format**: response is ignored.
 
