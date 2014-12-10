@@ -122,6 +122,11 @@ This function should be bound to the `message` event on the `MessagePort` object
 # API requests
 After the API connection has been bootstrapped, API requests can originate from either of the peer types (the extension or the web application). Different API calls are available for each of the peer types.
 ## Requests sent from the extension
+### `start`
+Notifies that extension is ready to accept requests from the web application.
+* **Request parameters**: none
+* **Response format**: response is ignored.
+
 ### `getCurrentMessage`
 Called to retrieve the current message element to create a reading glass IFRAME for and/or fetch the message contents to decrypt.
 * **Request parameters**: none
@@ -167,6 +172,6 @@ Called to set the new (usually encrypted or signed) message body and recipients 
         boolean // Was the draft updated successfully
 
 ### Requests sent from the web application
-TBD.
+As of now, no requests from web applications are defined. Available requests will be added in the future, provided they do not introduce additional threats defined in our [[Threat model]].
 # Timeouts
 In order to provide better user experience, a timeout for responding to events is enforced. Currently the web application needs to respond to the bootstrap request in 1000 ms. Timeout for subsequent API requests is 100 ms.
