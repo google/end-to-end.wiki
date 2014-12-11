@@ -73,7 +73,7 @@ We do not protect against Web applications using [HTML5 fullscreen API](https://
 ### Spoofed End-To-End
 Unlike web applications, malicious Chrome extensions (installed e.g. through a compromised user account) can reuse the End-To-End icon to trick the user into thinking she's interacting with a legitimate End-To-End extension. Such an extension can then exfiltrate any draft message contents and message recipient identities. Similarly, a malicious Chrome App can spoof the whole screen imitating even the browser chrome.
 
-However, even a spoofing extension/app does not have access to secret key material, so secret keys cannot be leaked, past messages cannot be decrypted and the messages created in the spoofing extension cannot not be signed.
+However, even a spoofing extension/app does not have access to secret key material, so secret keys cannot be leaked, past messages cannot be decrypted and the messages created in the spoofing extension cannot be signed.
 
 ## Message threats
 ### Message plaintext leaks
