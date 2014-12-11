@@ -82,13 +82,6 @@ Users might involuntarily disclose plaintext of the message e.g. by composing th
 * providing our own compose and read message interface in a trusted UI (Chrome extension page action)
 * using various timing sidechannel preventions (constant-time BigInteger operations, RSA blinding)
 
-Users might enable an optional, disabled by default, feature of End-To-End ("looking glass") that displays the plaintext of a message the user has clicked on in a Web Application document. We protect the plaintext of the decrypted message in the following ways:
-
-* **Same Origin Policy** - Message is displayed in an [IFRAME](http://www.w3.org/wiki/HTML/Elements/iframe) of End-To-End `chrome-extension://` origin, so Web Applications cannot inspect the context of the iframe.
-* **Constant-size.** We do not leak the dimensions of the decrypted text by setting the size of the iframe before decryption.
-* **Throttling.** We throttle the requests for displaying the IFRAME, to prevent side-channel attacks requiring multiple accesses to the oracle.
-* **Timing sidechannel prevention.** Random delay for displaying an iframe is added on top of our standard timing sidechannel countermeasures.
-
 Nevertheless, we'd like to also mention the following side channels that might still leak the plaintext of the messages. For those we offer **no mitigation**.
 
 * **Recipient actions.** End-To-End cannot guarantee the confidentiality of the message as it is processed by its intended recipients. The recipient might disclose the message in various ways. For example, commonly e-mail message replies contain quoted contents of the original message. The reply message can be encrypted to a different set of keys (including the key an adversary has control of), or might not even be encrypted at all. 
@@ -97,7 +90,15 @@ Nevertheless, we'd like to also mention the following side channels that might s
 
 * **Files.** When using End-To-End to encrypt files, the plaintext version of the file is always stored on the filesystem. Adversaries having direct access to files are outside our threat model.
 
-* **Screenshots.** Chrome extensions can also use [`chrome.tabs.captureVisibleTab`](https://developer.chrome.com/extensions/tabs#method-captureVisibleTab) to take a screenshot of current tab in any browser window. Screenshot will also include rendered contents of cross-origin iframes, potentially leaking the message plaintext displayed in iframes added to Web Application document ("looking glass" feature). High risk users should make sure that a "looking glass" feature is **disabled**, at the expense of End-To-End usability.
+#### Looking Glass
+In previous versions of the extensions, users could use the feature of End-To-End ("looking glass") that displays the plaintext of a message the user has clicked on in a Web Application document. It protected the plaintext of the decrypted message in the following ways:
+
+* **Same Origin Policy** - Message was displayed in an [IFRAME](http://www.w3.org/wiki/HTML/Elements/iframe) of End-To-End `chrome-extension://` origin, so Web Applications could not inspect the context of the iframe.
+* **Constant-size.** We did not leak the dimensions of the decrypted text by setting the size of the iframe before decryption.
+* **Throttling.** We throttled the requests for displaying the IFRAME, to prevent side-channel attacks requiring multiple accesses to the oracle.
+* **Timing sidechannel prevention.** Random delay for displaying an iframe was added on top of our standard timing sidechannel countermeasures.
+
+However, we discovered that Chrome extensions can also use [`chrome.tabs.captureVisibleTab`](https://developer.chrome.com/extensions/tabs#method-captureVisibleTab) to take a screenshot of current tab in any browser window. Screenshot would also include rendered contents of cross-origin iframes, potentially leaking the message plaintext displayed in looking glass iframes added to Web Application document. To mitigate the risk of message plaintext leaks through looking glass, that feature was disabled in the code.
 
 ### Access to the decryption oracle
 Similar to [message plaintext leaks](#message-plaintext-leaks), the adversary could get access to a decryption oracle, allowing them to decrypt multiple messages without user interaction. 
