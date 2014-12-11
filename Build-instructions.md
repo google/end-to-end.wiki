@@ -1,5 +1,5 @@
-Requirements
-============
+# Requirements
+
 Building End-To-End should be fairly easy on any Linux/OSX system, however OS X users need to install JDK 1.7 from Oracle (http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html). Windows build environment is not supported.
 
 To build End-To-End, the following requirements must be met:
@@ -11,14 +11,14 @@ To build End-To-End, the following requirements must be met:
  - JDK 1.7
  - Python
 
-Usage
-=====
+# Usage
+
 Every task can be run from `do.sh` Bash script:
 
     $ ./do.sh
     Usage: ./do.sh {build_extension|build_library|build_templates|clean|check_deps|install_deps|testserver}
 
-Setup
+## Setup
 
     $ git clone https://github.com/google/end-to-end
     [...]
@@ -27,7 +27,7 @@ Setup
     Installing build dependencies...
     ...
 
-Building the End-To-End extension:
+## Building the End-To-End extension
 
     $ ./do.sh build_extension
     All dependencies met.
@@ -50,7 +50,7 @@ Building the End-To-End extension:
 
 The extension can be now loaded into Chrome by navigating to `chrome://extensions` page, turning on "Developer mode" and using the 'Load unpacked extension...' button.
 
-Building the library only:
+## Building the library only
 
     $ ./do.sh build_library
     All dependencies met.
@@ -62,7 +62,7 @@ Building the library only:
 
 Generated files can now be loaded in a `<script>` tag. OpenPGP functions are provided via [`e2e.openpgp.ContextImpl`](https://github.com/google/end-to-end/blob/master/src/javascript/crypto/e2e/openpgp/contextimpl.js) object.
 
-Starting the test server:
+## Starting the test server
 
     $ ./do.sh testserver
     Using previous template build - ./do.sh clean if you with to rebuild the templates.
@@ -70,6 +70,6 @@ Starting the test server:
     Starting the End-To-End test server (Press Ctrl-C to stop)...
     Starting test server at http://127.0.0.1:8000
 
-Grunt
-=====
+# Grunt
+
 For convenience, `Gruntfile` has been included to allow running the same tasks with Grunt (http://gruntjs.com/). Grunt and node.js are not required to build End-To-End though.
