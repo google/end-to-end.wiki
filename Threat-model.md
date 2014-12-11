@@ -35,7 +35,7 @@ We don't provide any countermeasures for threats originating from the following 
 
 * **Browser.** In our threat model Chrome browser is equivalent to a root user, so it has the capabilities to circumvent all security mechanisms employed in End-To-End. Users concerned with adversaries able to backdoor Chrome browser may use End-To-End with open-source Chromium.
 
-  Chrome/Webkit 0-day vulnerabilities may result in various levels of browser compromise. Adversaries exploiting Chrome sandbox escape vulnerabilities are explicitly outside our threat model.
+  Chrome/Webkit 0-day vulnerabilities may result in various levels of browser compromise. Adversaries exploiting vulnerabilities in Chrome browser are explicitly outside our threat model.
 
 * **Native applications.** Various native applications installed alongside the browser can access End-To-End assets directly via e.g. file system or memory inspection. Asset compromise might also happen by an accidental flaw. For example, improperly configured backup solution may leak the secret keys stored in Chrome profile to a network adversary or cloud storage provider.
 
