@@ -91,19 +91,19 @@ Nevertheless, we'd like to also mention the following side channels that might s
 * **Files.** When using End-To-End to encrypt files, the plaintext version of the file is always stored on the filesystem. Adversaries having direct access to files are outside our threat model.
 
 #### Looking Glass
-In previous versions of the extension, users could use the feature of End-To-End ("looking glass") that displays the plaintext of a message the user has clicked on in a Web Application document. It protected the plaintext of the decrypted message in the following ways:
+In previous versions of the extension, users could use the feature of End-To-End ("Looking Glass") that displays the plaintext of a message the user has clicked on in a Web Application document. It protected the plaintext of the decrypted message in the following ways:
 
 * **Same Origin Policy** - Message was displayed in an [IFRAME](http://www.w3.org/wiki/HTML/Elements/iframe) of End-To-End `chrome-extension://` origin, so Web Applications could not inspect the context of the iframe.
 * **Constant-size.** We did not leak the dimensions of the decrypted text by setting the size of the iframe before decryption.
 * **Throttling.** We throttled the requests for displaying the IFRAME, to prevent side-channel attacks requiring multiple accesses to the oracle.
 * **Timing sidechannel prevention.** Random delay for displaying an iframe was added on top of our standard timing sidechannel countermeasures.
 
-However, we discovered that Chrome extensions can also use [`chrome.tabs.captureVisibleTab`](https://developer.chrome.com/extensions/tabs#method-captureVisibleTab) to take a screenshot of current tab in any browser window. Screenshot would also include rendered contents of cross-origin iframes, potentially leaking the message plaintext displayed in looking glass iframes added to Web Application document. To mitigate the risk of message plaintext leaks through looking glass, that feature was disabled in the code.
+However, we discovered that Chrome extensions can also use [`chrome.tabs.captureVisibleTab`](https://developer.chrome.com/extensions/tabs#method-captureVisibleTab) to take a screenshot of current tab in any browser window. Screenshot would also include rendered contents of cross-origin iframes, potentially leaking the message plaintext displayed in Looking Glass iframes added to Web Application document. To mitigate the risk of message plaintext leaks through Looking Glass, that feature was disabled in the code.
 
 ### Access to the decryption oracle
 Similar to [message plaintext leaks](#message-plaintext-leaks), the adversary could get access to a decryption oracle, allowing them to decrypt multiple messages without user interaction. 
 
-Countermeasures against this threat are already mentioned in [Message plaintext leaks](#message-plaintext-leaks) section, it's worth noting though that a malicious Chrome extension could abuse the  "[looking glass](looking-glass)" feature to take screenshots of arbitrary messages in the background window without user interaction. The speed of the attack would be limited only by API throttling and the time of the actual decryption. Looking glass feature is now disabled.
+Countermeasures against this threat are already mentioned in [Message plaintext leaks](#message-plaintext-leaks) section, it's worth noting though that a malicious Chrome extension could abuse the  "[Looking Glass](#looking-glass)" feature to take screenshots of arbitrary messages in the background window without user interaction. The speed of the attack would be limited only by API throttling and the time of the actual decryption. Looking Glass feature is now disabled.
 
 ### Tampering of encrypted messages 
 OpenPGP message format allows for limited tampering with the messages if [Symmetrically Encrypted Data Packets (Tag 9)](https://tools.ietf.org/html/rfc4880#section-5.7) lacking integrity protection are used.
