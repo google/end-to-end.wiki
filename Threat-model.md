@@ -91,7 +91,7 @@ Nevertheless, we'd like to also mention the following side channels that might s
 * **Files.** When using End-To-End to encrypt files, the plaintext version of the file is always stored on the filesystem. Adversaries having direct access to files are outside our threat model.
 
 #### Looking Glass
-In previous versions of the extensions, users could use the feature of End-To-End ("looking glass") that displays the plaintext of a message the user has clicked on in a Web Application document. It protected the plaintext of the decrypted message in the following ways:
+In previous versions of the extension, users could use the feature of End-To-End ("looking glass") that displays the plaintext of a message the user has clicked on in a Web Application document. It protected the plaintext of the decrypted message in the following ways:
 
 * **Same Origin Policy** - Message was displayed in an [IFRAME](http://www.w3.org/wiki/HTML/Elements/iframe) of End-To-End `chrome-extension://` origin, so Web Applications could not inspect the context of the iframe.
 * **Constant-size.** We did not leak the dimensions of the decrypted text by setting the size of the iframe before decryption.
@@ -103,7 +103,7 @@ However, we discovered that Chrome extensions can also use [`chrome.tabs.capture
 ### Access to the decryption oracle
 Similar to [message plaintext leaks](#message-plaintext-leaks), the adversary could get access to a decryption oracle, allowing them to decrypt multiple messages without user interaction. 
 
-Countermeasures against this threat are already mentioned in [Message plaintext leaks](#message-plaintext-leaks) section, it's worth noting though that a malicious Chrome extension may abuse the enabled "looking glass" feature to take screenshots of arbitrary messages in the background window without user interaction. The speed of the attack is limited only by API throttling and the time of the actual decryption. Users at high risk should double check that the "looking glass" feature is **disabled**.
+Countermeasures against this threat are already mentioned in [Message plaintext leaks](#message-plaintext-leaks) section, it's worth noting though that a malicious Chrome extension could abuse the  "[looking glass](looking-glass)" feature to take screenshots of arbitrary messages in the background window without user interaction. The speed of the attack would be limited only by API throttling and the time of the actual decryption. Looking glass feature is now disabled.
 
 ### Tampering of encrypted messages 
 OpenPGP message format allows for limited tampering with the messages if [Symmetrically Encrypted Data Packets (Tag 9)](https://tools.ietf.org/html/rfc4880#section-5.7) lacking integrity protection are used.
