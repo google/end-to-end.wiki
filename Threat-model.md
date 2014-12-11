@@ -45,7 +45,7 @@ We don't provide any countermeasures for threats originating from the following 
 
 * **Hardware.** Vulnerabilities or backdoors in device hardware, including hard drives, SSD, memory chips, CPU or peripherals. For example, hardware keyloggers, [TEMPEST](http://en.wikipedia.org/wiki/Tempest_%28codename%29), or even potentially [a phone](http://crypto.stanford.edu/gyrophone/) could be used to steal information from a user. Finally, Chrome considers hardware/physical attacks [outside of their threat model](https://www.chromium.org/Home/chromium-security/security-faq#TOC-Why-aren-t-physically-local-attacks-in-Chrome-s-threat-model-).
 
-* **Human error.** Users may involuntarily expose the protected assets to the adversary, e.g. through social engineering, by giving access to keyring files, or interacting with untrusted UI elements. End-to-end mitigates this (eg: by providing UI interactions with verifiable indicators) but cannot prevent such errors.
+* **Human error.** Users may involuntarily expose the protected assets to the adversary, e.g. through social engineering, by giving access to keyring files, or interacting with untrusted UI elements. End-to-end mitigates this (e.g. by providing UI interactions with verifiable indicators) but cannot prevent such errors.
 
 # Threats
 The following threats against the protected assets have been identified:
@@ -53,25 +53,25 @@ The following threats against the protected assets have been identified:
 
 Chrome Apps and Extensions are capable of taking complete control over the user's browser look and feel. This means that the threats identified below can't be feasibly defended against other apps and extensions (for instance, a Chrome App can always create a window on top of other Chrome Apps).
 
-So UI threats in this section are from web applications, for which both Chrome and End-To-End intend to provide good security guarantees.
+UI threats in this section assume defending against web applications and man-in-the-middle attackers only, for which both Chrome and End-To-End intend to provide good security guarantees.
 
 ### Encrypting message to an additional key
 If the attacker has a possibility to encrypt a message to an additional public key, it would allow him to read the contents of the message. This could be done in multiple ways, e.g. overlaying the compose message UI element with CSS to cover an additional key or exploiting differences in e-mail address formatting. 
 
-One way to mitigate this threat is by displaying the compose message dialog only in a trusted, top-most UI element, for example the Chrome extension page action. In this trusted UI we display e-mail addresses certified to use the OpenPGP public key the message would be encrypted to. End-to-end does never embeds the compose dialog within the host page, which would permit an untrusted web application to overlay its contents.
+One way to mitigate this threat is by displaying the compose message dialog only in a trusted, top-most UI element, for example the Chrome extension page action. In this trusted UI we display e-mail addresses certified to use the OpenPGP public key the message would be encrypted to. End-To-End never embeds the compose dialog within the host page, which would permit an untrusted web application to overlay its contents.
 
 ### Identity verification flaws
 Since encryption only uses recipients public key, it's trivial for the adversaries to spoof an encrypted message contents sent to End-To-End user. For example, a webmail application may pretend that arbitrary message has been sent from given e-mail address as a reply to End-To-End user message. End-to-end mitigates this by showing a notification when verified OpenPGP signatures are found in the message, or an error when a verifiable signature fails to validate.
 
 ### Spoofed parts of End-To-End user interface
-A web application or MITM attacker can spoof elements of the End-To-End UI, if such elements are displayed directly within the page displaying the web application. For example, a compose message iframe embedded within the host page could be spoofed or overlayed, disclosing the message draft typed into the compose element to the adversary. Similarly, UI elements displayed in new windows may be covered by pop-ups opened by web applications.
+A web application or MITM attacker can spoof elements of the End-To-End UI, if such elements are displayed directly within the browser tab displaying the web application. For example, a compose message iframe embedded within the host page could be spoofed or overlayed, disclosing the message draft typed into the compose element to the adversary. Similarly, UI elements displayed in new windows may be covered by pop-ups opened by web applications.
 
-One way end-to-end currently mitigates this is by using a [dropdown menu](https://developer.chrome.com/extensions/browserAction#popups) from the extension button for the compose window. UI elements in such a dropdown cannot be overlaid, and the dropdown itself cannot be fully spoofed by web applications. If the user verifies they are composing a message in such a dropdown, it serves as a trustable UI that cannot be spoofed by a malicious web application.
+One way End-To-End currently mitigates this is by using a [popup](https://developer.chrome.com/extensions/browserAction#popups) from the extension [browser action button](https://developer.chrome.com/extensions/browserAction). UI elements in such popup cannot be overlaid, and the popup itself cannot be fully spoofed by web applications. The extension icon and relevant popup serve as **trust indicators** for End-To-End **trusted UI**. Given those indicators, the user may verify they are interacting with End-To-End UI element, and not a malicious web application.
 
-We do not protect against Web applications using [HTML5 fullscreen API](https://fullscreen.spec.whatwg.org/), as even the dropdown window can be spoofed. However, browsers supporting the fullscreen API display a warning when a web application activates fullscreen mode.
+We do not protect against Web applications using [HTML5 fullscreen API](https://fullscreen.spec.whatwg.org/), as any trust indicator can be spoofed by them. However, browsers supporting the fullscreen API display a warning when a web application activates fullscreen mode, providing users with an option to cancel their interaction.
 
 ### Spoofed End-To-End
-Malicious Chrome extensions (installed e.g. through a compromised user account) can reuse the End-To-End icon to trick the user into thinking she's interacting with a legitimate End-To-End extension. Such an extension can then exfiltrate any draft message contents and message recipient identities. Similarly, a malicious Chrome App can spoof the whole screen imitating even the browser chrome.
+Unlike web applications, malicious Chrome extensions (installed e.g. through a compromised user account) can reuse the End-To-End icon to trick the user into thinking she's interacting with a legitimate End-To-End extension. Such an extension can then exfiltrate any draft message contents and message recipient identities. Similarly, a malicious Chrome App can spoof the whole screen imitating even the browser chrome.
 
 However, even a spoofing extension/app does not have access to secret key material, so secret keys cannot be leaked, past messages cannot be decrypted and the messages created in the spoofing extension cannot not be signed.
 
