@@ -162,7 +162,7 @@ The final version of End-To-End will be available on Chrome Web Store, signed wi
 
 Extension source code and build tools are publicly available at our GitHub code repository. High-risk users may wish to download the code, build, and package the extension without relying on the build provided by the Google team, keeping in mind though that downloading the build toolchain may introduce additional risks. End-To-End is written in JavaScript with no binary code components, so the code can also be inspected client-side. 
 
-Additionally, we plan to add remote private key support in the future. When support for that is ready, high-risk users could protect their secret keys (stored, e.g., in a hardware USB device) from compromise even when the adversary introduces a backdoor in the source code. 
+Additionally, we plan to add remote private key support in the future. When support for that is ready, high-risk users could protect their secret keys (stored, e.g., in a hardware USB device) from compromise even when an adversary introduces a backdoor in the source code. 
 
 ### Denial of service
-Adversaries might launch a Denial-of-Service attack against End-To-End using various vectors, e.g. by triggering decryption of large, compressed messages, import of large keyrings, blocking HTTP traffic or abusing the Chrome messaging API. We **do not mitigate** this threat.
+An adversary might launch a denial-of-service attack against End-To-End using various vectors, e.g., by triggering decryption of large, compressed messages, import of large keyrings, blocking HTTP traffic, or abusing the Chrome messaging API. We **do not mitigate** this threat.
