@@ -1,5 +1,5 @@
 # Introduction
-End-To-End handles key management and provides end-to-end encryption, decryption, signing and verification capabilities to Web users. As end-to-end encryption is implemented differently in various other solutions, it is necessary to precisely describe the threat model End-To-End operates in. This document lists End-To-End user assets that we protect, and identifies threat sources which might compromise the user’s privacy.
+End-To-End handles key management and provides end-to-end encryption, decryption, signing and verification capabilities to Web users. As end-to-end encryption is implemented differently in various other solutions, it is necessary to precisely describe the threat model End-To-End operates in. This document lists End-To-End user assets at issue, and identifies threat sources which might compromise the user’s privacy.
 
 # Assets
 End-To-End deals with the following sensitive assets:
@@ -53,10 +53,10 @@ The following threats against the protected assets have been identified:
 
 Chrome Apps and Extensions are capable of taking complete control over the user's browser look and feel. This means that the threats identified below can't be feasibly defended against other apps and extensions (for instance, a Chrome App can always create a window on top of other Chrome Apps).
 
-UI threats in this section assume defending against web applications and man-in-the-middle attackers only, for which both Chrome and End-To-End intend to provide good security guarantees.
+UI threats in this section assume defending against web applications and man-in-the-middle attackers only, for which both Chrome and End-To-End intend to provide risk mitigation.
 
 ### Encrypting message to an additional key
-If the attacker has a possibility to encrypt a message to an additional public key, it would allow him to read the contents of the message. This could be done in multiple ways, e.g. overlaying the compose message UI element with CSS to cover an additional key or exploiting differences in e-mail address formatting. 
+If attackers have a possibility to encrypt a message to an additional public key, it would allow them to read the contents of the message. This could be done in multiple ways, e.g. overlaying the compose message UI element with CSS to cover an additional key or exploiting differences in e-mail address formatting. 
 
 One way to mitigate this threat is by displaying the compose message dialog only in a trusted, top-most UI element, for example the Chrome extension page action. In this trusted UI we display e-mail addresses certified to use the OpenPGP public key the message would be encrypted to. End-To-End never embeds the compose dialog within the host page, which would permit an untrusted web application to overlay its contents.
 
