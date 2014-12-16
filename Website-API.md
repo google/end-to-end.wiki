@@ -118,7 +118,7 @@ Exemplary function to handle requests coming from the extension is provided belo
       }
     };
 
-This function should be bound to the `message` event on the `MessagePort` object during bootstrapping.
+This function should be set up as an event listener for the `message` event on the `MessagePort` object during bootstrapping.
 # API requests
 After the API connection has been bootstrapped, API requests can originate from either of the peer types (the extension or the web application). Different API calls are available for each of the peer types.
 ## Requests sent from the extension
