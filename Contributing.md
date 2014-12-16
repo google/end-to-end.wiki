@@ -1,0 +1,1 @@
+Please refer to our [Contributing Guidelines](https://github.com/google/end-to-end/blob/master/CONTRIBUTING.md).
