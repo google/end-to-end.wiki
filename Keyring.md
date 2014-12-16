@@ -1,18 +1,18 @@
 # Overview
-The current End-to-End Keyring implementation was created at a time when we expected to only have a static key management model, however as the project has evolved we've found that design to be hard to modify and extend.
+The current End-to-End Keyring implementation was created at a time when we expected to only have a static key management model. As the project has evolved we've found that design is hard to modify and extend.
 
-To solve this problem, as well as facilitate the integration with the keyserver and other key distribution strategies this design proposal aims to refactor it in such a way that we can more easily accept external contributions and integrations as well as facilitate the use of the library by third party services.
+To solve this problem, as well as facilitate the integration with the keyserver and other key distribution strategies, this design proposal aims to refactor it so we can more easily accept external contributions and integrations, as well as facilitate the use of the library by third parties.
 
-This will be done by splitting the keyring functionality in public and secret key services and have different providers for each. Adding a new provider will be relatively straightforward and the Context will be able to expose some of this APIs through it's import/export APIs.
+This will be done by splitting the keyring functionality into public and secret key services, and have different providers for each. Adding a new provider will be relatively straightforward and the Context will be able to expose some of this APIs through its import/export APIs.
 
 # Public Key Services
 
-The public key services are those that provide storage and discovery of keys (both locally and remotely). For starters we expect to have two (manual key import, and transparency key server), but other clients might need other services (uProxy, KeyBase, IBE, etc..)
+The public key services are those that provide storage and discovery of keys (both locally and remotely). For starters we expect to have two (manual key import, and transparency key server), but other clients might need other services.
 
 ## Implementations
 * Manually Imported / Verified Keys
 * Transparency Backend Key Server / Client
-* Alternate Systems (uProxy, KeyBase, IBE, etc..)
+* Alternate Systems
 
 ## API
 * `SearchKey(opt_emailAddress, opt_arguments)`
