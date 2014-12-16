@@ -1,6 +1,6 @@
 # Design
 
-The key server has two operations, insert and query. The log server has, as well, two operations, one where it adds new entries to the log, and another one when he generates audit paths in the log.
+The key server has two operations, insert and query. The log server has two operations as well, one where it adds new entries to the log, and another one when it generates audit paths in the log.
 
 This section of the document doesn't describe the types of checks that a client is likely to perform on a public key in addition to the audit paths, nor the way for the user to transfer secret keys across devices.
 
@@ -15,7 +15,7 @@ This section of the document doesn't describe the types of checks that a client 
     This allows the key server to host the keys of different service providers, and delegate the authority to authenticate them to the Identity Provider itself.
 1. Identity Provider gives the user an id_token for the specified id.
 
-    The id_token is a signed blob that uniquely identifies the user at a given point in time. The id_token is only valid for the key server, and for nothing else.
+    The id_token is a signed blob that uniquely identifies the user at a given point in time. The id_token is only valid for the key server and for nothing else.
 1. The user sends the id_token and the public key to the Key DB.
 
   The user sends the id_token together with the key to the key server.
@@ -51,7 +51,7 @@ This section of the document doesn't describe the types of checks that a client 
 
 # Threat Model
 
-Different components for the system trust and interact with other components in different ways, this section enumerates the contracts, and expectations from each side, the problems that a failure in each side could cause, and the mitigations in place to limit such problems.
+Different components of the system trust and interact with other components in different ways. This section enumerates the contracts and expectations from each side, the problems that a failure in each side could cause, and the mitigations in place to limit such problems.
 
 ## Enrollment
 
