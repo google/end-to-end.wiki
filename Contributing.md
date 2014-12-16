@@ -1,1 +1,1 @@
-Please refer to our [Contributing Guidelines](https://github.com/google/end-to-end/blob/master/CONTRIBUTING.md).
+Please refer to our [Contributing to End-To-End](https://github.com/google/end-to-end/blob/master/CONTRIBUTING.md).
