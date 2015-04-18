@@ -44,8 +44,6 @@ Your old key will be lost forever. Unless you backed it up, of course.
 
  End-To-End generates Elliptic Curve-based keys, so they're only supported in GnuPG 2.1 and later, as well as Symantec’s PGP software, but not in GnuPG 1.x or 2.0. We recommend that you either generate a key that you will use with the extension from now on, or generate a non-EC key in other OpenPGP software and import that.
 
- Please note that EC support was added to GnuPG 2.1 beta in 2010, but it hasn’t been released as a stable version yet. To communicate with other people that don't use End-To-End, you will need to either generate a key in GnuPG and then import it, or build GnuPG 2.1 yourself.
-
 ### There're no mentions of public and private keyrings; where are they?
 
  End-To-End uses a single keyring that contains both private and public keys. You can export individual keys from within the Keys and Settings page.
@@ -55,7 +53,7 @@ Technical
 
 ### Why do you only support Elliptic Curve (EC) key generation?
 
- Generating RSA keypairs is very significantly slower than generating EC-based ones. EC-based keys are just as secure. Symantec’s PGP software and GnuPG 2.1 beta both support EC-based keys; we are greatly looking forward to a stable version of GnuPG 2.1 with EC support becoming available.
+ Generating RSA keypairs is very significantly slower than generating EC-based ones. EC-based keys are just as secure. Symantec’s PGP software and GnuPG 2.1 both support EC-based keys.
 
  Please note that you can import existing, non-EC-based keys into End-To-End.
 
